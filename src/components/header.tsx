@@ -104,6 +104,9 @@ export function Header({ showSearch = false }: { showSearch?: boolean }) {
 
           {/* 桌面 / 平板：完整导航 */}
           <nav className="hidden sm:flex items-center gap-1 ml-auto">
+            <HeaderLink href="https://movie.douban.com/" external>
+              豆瓣电影
+            </HeaderLink>
             <HeaderLink href="/live" active={pathname === '/live'}>
               直播
             </HeaderLink>
@@ -191,10 +194,11 @@ export function Header({ showSearch = false }: { showSearch?: boolean }) {
   );
 }
 
-function HeaderLink({ href, active, children }: { href: string; active: boolean; children: React.ReactNode }) {
+function HeaderLink({ href, active = false, external, children }: { href: string; active?: boolean; external?: boolean; children: React.ReactNode }) {
   return (
     <Link
       href={href}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       className={cn(
         'px-2.5 py-1.5 rounded-md text-sm transition-colors',
         active ? 'text-content bg-hover' : 'text-muted hover:text-content'
